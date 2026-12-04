@@ -76,6 +76,7 @@ SELECT Name, Description, Credit_Hours FROM Course;
 
 You should get several courses back. That's the same query we're about to run from C++.
 
+
 ![Zen Control Center](images/zenccScreenshot.png)
 
 ## 3. Connect to Zen from C++
@@ -249,8 +250,6 @@ SQLFreeHandle(SQL_HANDLE_ENV, env);
 
 We free the statement, disconnect, and release the connection and environment handles. ODBC allocates resources outside ordinary C++ objects, so it's important to release them.
 
-The `?` is a **parameter marker**. With ODBC, we'd use `SQLPrepare`, `SQLBindParameter`, and `SQLExecute` to supply the department safely and separately from the SQL. We'll use that pattern in the next tutorial, where we build a small **Create, Read, Update, Delete (CRUD)** application.
-
 ## 5. Troubleshooting
 
 | What you see | What to check |
@@ -260,7 +259,7 @@ The `?` is a **parameter marker**. With ODBC, we'd use `SQLPrepare`, `SQLBindPar
 | `Connection failed!` | Confirm Zen is running, `DEMODATA` appears in ZenCC, The ODBC driver is normally installed automatically with Zen. |
 | Query fails | Run the same `SELECT` statement in ZenCC and check the ODBC diagnostic message. |
 
-## 7. Try it yourself
+## 6. Try it yourself
 
 Now that the application works, make a small change and press **Ctrl+F5** again. Try selecting fewer columns, adding `ORDER BY Name`, or exploring the `Dept` and `Class` tables in ZenCC.
 
