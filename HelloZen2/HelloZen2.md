@@ -1,4 +1,4 @@
-# CRUD With Actian Zen
+# Go Beyond Hello World: Perform CRUD Operations With Actian Zen
 
 *Tutorial 2: Create, read, update, and delete records from C++ using ODBC.*
 
@@ -6,7 +6,7 @@ This is the second post in our Actian Zen tutorial series. If you haven't read t
 
 In this post:
 
-- [Introduction](#introduction)
+- [Introduction](#introduction-take-the-next-step-in-database-development)
 - [Before you start](#before-you-start)
 - [1. Create a new project](#1-create-a-new-project)
 - [2. Set up a sample table](#2-set-up-a-sample-table)
@@ -18,10 +18,10 @@ In this post:
 - [8. Build and run](#8-build-and-run)
 - [9. Verify the results](#9-verify-the-results)
 - [10. Understand the code](#10-understand-the-code)
-- [Summary](#summary)
+- [Summary](#summary-working-with-crud)
 - [Try it yourself](#try-it-yourself)
 
-## Introduction
+## Introduction: Take the Next Step in Database Development
 
 If you're new to Zen, or new to databases in general, there's a lot to learn. A good place to start is **CRUD**: **C**reate, **R**ead, **U**pdate, and **D**elete. Those are the four basic things you do with data. Add a new row, look one up, change it, get rid of it. Most of the database code you write will be some mix of those four.
 
@@ -29,23 +29,25 @@ In this tutorial, you'll do all four with Actian Zen, using C++ and ODBC.
 
 ### A quick word about Btrieve 2
 
-ODBC and SQL aren't the only way to talk to Zen. Zen also has a more native interface called **Btrieve 2**. It skips the SQL layer and works with records directly, in a more NoSQL-style way. That can mean better performance or more flexibility, depending on what you're building.
+ODBC and SQL aren't the only way to talk to Zen. Zen has a native interface called **Btrieve 2**. It skips the SQL layer and works with records directly, in a more NoSQL-style way. That can mean better performance or more flexibility, depending on what you're building.
 
 For this tutorial we're sticking with ODBC. SQL is familiar to a lot of developers, and what you learn here carries over to other databases.
 
-But, if you're curious about Btrieve 2, start with the [Zen v17 documentation](https://docs.actian.com/zen/v17/btrieve2api/btrieve2api.htm).
+But, if youâ€™re curious about Btrieve 2, start with the [Zen v17 documentation](https://docs.actian.com/zen/v17/btrieve2api/btrieve2api.htm).
 
 ### What you should know
 
-You'll need a little SQL: `SELECT`, `INSERT`, `UPDATE`, and `DELETE` at a basic level. If you need to write something more advanced, an AI coding assistant like GitHub Copilot can help you get going. If you've worked with other SQL databases, most of what you know will carry over. Every database has its own quirks and extensions, though, so check the Zen documentation when something behaves differently than you expect.
+You'll need a little SQL: `SELECT`, `INSERT`, `UPDATE`, and `DELETE` at a basic level. If you need to write something more advanced, an AI coding assistant like GitHub Copilot can help you get going. If you've worked with other SQL databases, most of what you know will carry over here. Every database has its own quirks and extensions, though, so check the Zen documentation when something behaves differently than you expect.
 
 ## Before you start
 
 You'll need the same setup as the first tutorial: Visual Studio Community with the C++ desktop workload, Actian Zen Enterprise Server v17 AI, and the DEMODATA sample database. Everything is covered in [Hello World With Actian Zen](https://www.actian.com/blog/developer/hello-world-with-actian-zen/), so if you haven't set it up yet, go there first and come back.
 
+Then follow these 10 steps to perform your first CRUD operations with Actian Zen:
+
 ## 1. Create a new project
 
-You can put this in the same Visual Studio solution as `HelloZen1`, so both examples live side by side (which is how it's structured in the [complete example code on GitHub](https://github.com/actian-devs/HelloZenAI).
+You can put this in the same Visual Studio solution as `HelloZen1`, so both examples live side by side, which is how it's structured in the [complete example code on GitHub](https://github.com/actian-devs/HelloZenAI).
 
 1. In Visual Studio, open your existing solution from the first tutorial.
 2. In **Solution Explorer**, right-click the solution, then choose **Add** > **New Project**.
@@ -70,7 +72,7 @@ A few things to notice:
 - **`PRIMARY KEY (ID)`** says that ID uniquely identifies a row. Zen also builds an index on it, which comes up again when we get to reading.
 - **`IF NOT EXISTS`** means the statement does nothing if the table is already there, so you can run the program as many times as you like.
 
-The program in this tutorial runs this statement for you when it starts, so there's nothing to do before your first run. In a real application, creating a table is usually a one-time setup job, not something every run of your program does. You'd can run it once in Zen Control Center (ZenCC), or from a script, for example. The statement is the same either way, so feel free to paste it into ZenCC's SQL editor if you'd like to create the table yourself.
+The program in this tutorial runs this statement for you when it starts, so there's nothing to do before your first run. In a real application, creating a table is usually a one-time setup job, not something every run of your program does. You can run it once in Zen Control Center (ZenCC), or from a script, for example. The statement is the same either way, so feel free to paste it into ZenCC's SQL editor if you'd like to create the table yourself.
 
 ## 3. Connect to Zen
 
@@ -155,7 +157,7 @@ SQLFreeStmt(stmt, SQL_RESET_PARAMS);
 
 The SQL has `?` where the values go. Those are **parameters**. Instead of building a string like `"... VALUES ('" + name + "', ...)"`, we send the SQL and the values separately, and ODBC fills them in.
 
-This matters because of **[SQL injection](https://en.wikipedia.org/wiki/SQL_injection)**. If you paste user input straight into a SQL string, someone can type input that changes your query. With parameters, the database always treats those values as plain data and never as SQL. Even if sample code doesn't always show this, parameterization should _always_ be used.
+This matters because of **[SQL injection](https://en.wikipedia.org/wiki/SQL_injection)**. If you paste user input straight into a SQL string, a malicious user could alter the intended query. With parameters, the database always treats those values as plain data and never as SQL. Even if sample code doesn't always show this, parameterization should _always_ be used.
 
 ### Binding the parameters
 
@@ -261,7 +263,7 @@ SQLFreeStmt(stmt, SQL_RESET_PARAMS);
 std::cout << "Deleted customer " << customer.id << "\n";
 ```
 
-Same warning as above: no `WHERE` and the `DELETE` removes every row.
+Same warning as above: Always include a `WHERE` clause when deleting specific records. Without it, you risk deleting **every row** in the table.
 
 ## 8. Build and run
 
@@ -419,7 +421,7 @@ int main() {
 }
 ```
 
-Press **Ctrl+F5**. The program does one thing at a time and then waits for you. After each step you'll see "Press any key to continue . . ." in the console, and the program won't move on until you press a key. Your output should look something like this:
+Press **Ctrl+F5**. The program performs one task at a time and then waits for you. After each step you'll see "Press any key to continue . . ." in the console, and the program won't move on until you press a key. Your output should look something like this:
 
 ```text
 Inserted Alice with ID 1
@@ -455,7 +457,7 @@ If you don't see the data you expect, a likely cause is a different database tha
 
 ## 10. Understand the code
 
-You've seen each piece. Here's how they fit together, in case you want to reuse the pattern.
+You've seen each piece. Here's how they fit together, in case you want to reuse the pattern:
 
 **One helper runs all the SQL.** The `execute` function wraps `SQLExecDirectA`, and if something fails, it uses `SQLGetDiagRecA` to print the SQL state and message that ODBC reports. Every statement goes through it, so errors get reported the same way every time. The calling code checks the `true` or `false` it returns and bails out when something fails.
 
@@ -469,7 +471,7 @@ You've seen each piece. Here's how they fit together, in case you want to reuse 
 
 **Release what you allocate.** Like the first tutorial, the program ends by freeing the statement, disconnecting, and freeing the connection and environment handles.
 
-## Summary
+## Summary: working with CRUD
 
 You've now done all four things a database does with your data:
 
@@ -489,8 +491,8 @@ Now that it works, break it and bend it:
 - **Insert more than one customer,** then write a `SELECT` that loops over all of them, like the first tutorial did with `Course`.
 - **Try your own database.** Swap `DEMODATA` in the connection string for a database of your own, and add credentials if it needs them. The commented-out line in the code shows how.
 
-**Next up**: Querying with Zen. You’ve seen how to put data in and take it out one row at a time. In Tutorial 3, we’ll get more out of it: filtering with `WHERE`,
-sorting with `ORDER BY`, summarizing with `COUNT`, `SUM`, and `AVG`, grouping rows, and joining tables together, all against the DEMODATA sample database. After that, we’ll start looking at vector search.
+**Next up**: Querying with Zen. Youâ€™ve seen how to put data in and take it out one row at a time. In Tutorial 3, weâ€™ll get more out of it: filtering with `WHERE`,
+sorting with `ORDER BY`, summarizing with `COUNT`, `SUM`, and `AVG`, grouping rows, and joining tables together, all against the DEMODATA sample database. After that, weâ€™ll start looking at vector search.
 
 ### References
 
