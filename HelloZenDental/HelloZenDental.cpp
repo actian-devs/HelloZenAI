@@ -156,7 +156,7 @@ int main() {
                     ) v
                     INNER JOIN DentalClaims c
                         ON CAST(v.U64_ID AS INTEGER) = c.ClaimID
-                    {}
+                    {}          # optional WHERE filter by insurer
                     ORDER BY v."SIMILARITY_SCORE" DESC
                 )SQL", vectorJson, embedding.size(), filter);
 
